@@ -1,0 +1,34 @@
+{
+  "name": "harihar-productions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --ext js,jsx --fix",
+    "optimize:images": "python3 scripts/optimize_images.py",
+    "clean": "rm -rf node_modules/.vite dist",
+    "fresh": "npm run clean && npm install && npm run dev",
+    "predev": "node -e \"const fs=require('fs');try{fs.rmSync('node_modules/.vite',{recursive:true,force:true})}catch(e){}\""
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "firebase": "^11.10.0",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.540.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.16",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.11",
+    "@tailwindcss/vite": "^4.1.11",
+    "eslint": "^9.18.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "terser": "^5.37.0"
+  }
+}

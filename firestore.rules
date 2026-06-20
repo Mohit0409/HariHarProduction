@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // enquiry_leads — website visitors can write, nobody can read from client
+    match /enquiry_leads/{doc} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+
+    // referral_leads — same: write-only from public
+    match /referral_leads/{doc} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+  }
+}

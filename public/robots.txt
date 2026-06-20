@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Sitemap: https://hariharproducti0n.web.app/sitemap.xml
+
+# Disallow admin/config paths if any
+Disallow: /admin/
+Disallow: /.env
