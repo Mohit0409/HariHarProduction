@@ -30,7 +30,17 @@ const NAV = [['Work','#portfolio'],['Services','#services'],['Packages','#packag
 const SERVICES = [
   { icon: Heart,       title: 'Wedding Stories',         text: 'Full-day ceremony coverage, couple portraits, rituals and grand reception memories.' },
   { icon: Camera,      title: 'Pre-Wedding Shoots',      text: 'Outdoor concepts, cinematic poses, reels-ready clips and beautifully edited sets.' },
+  {
+    icon: Sparkles,
+    title: 'Wedding Content Creation',
+    text: 'Trendy vertical reels, BTS moments, couple reels, family reels, and social-media-ready wedding content.'
+  },
   { icon: PartyPopper, title: 'Birthday Events',         text: 'Cake moments, family candids, decor details, kids portraits and highlight videos.' },
+  {
+    icon: Camera,
+    title: 'Event Photography',
+    text: 'Professional photography and videography coverage for birthdays, engagements, anniversaries, baby showers, housewarming, and special events.'
+  },
   { icon: Gift,        title: 'Anniversary Coverage',    text: 'Warm couple portraits, celebration details and intimate documentary-style coverage.' },
   { icon: Drone,       title: 'Drone & Cinematic Video', text: 'Aerial establishing shots, cinematic reels and event highlight films.' },
   { icon: Sparkles,    title: 'Editing & Albums',        text: 'Color-graded photos, teaser edits, full films, 40-sheet albums and social deliverables.' },
@@ -68,6 +78,8 @@ const PORTFOLIO = [
   { title:'Birthday Celebration',    category:'Birthday',    image:IMAGE_ASSETS.birthday,    alt:'Colorful birthday celebration with cake, decorations and family', description:'Colorful decor, cake moments and joyful family frames.',           highlights:['Candid Photography','Event Videography','Reels for Social Media','Edited Photo Gallery'], packageLabel:'Birthday Coverage — Custom Quote', waMsg:'Hi Harihar Productions! 🎂 I saw your *Birthday Celebration* portfolio and I want to book photography for an upcoming birthday event.' },
   { title:'Anniversary Evening',     category:'Anniversary', image:IMAGE_ASSETS.anniversary, alt:'Couple portrait photographed during an elegant anniversary evening', description:'Elegant couple portraits and warm celebration details.',         highlights:['Couple Portraits','Candid Photography','Event Videography','Edited Gallery'], packageLabel:'Anniversary Coverage — Custom Quote', waMsg:'Hi Harihar Productions! 💍 I saw your *Anniversary Evening* portfolio and I am interested in booking photography for our anniversary.' },
   { title:'Wedding Details',         category:'Details',     image:IMAGE_ASSETS.details,     alt:'Wedding rings, jewellery and floral details arranged for a close-up photograph', description:'Rings, jewelry, flowers and keepsake details captured cleanly.', highlights:['Detail Photography','Flat Lay Shots','Jewelry & Decor','Edited Gallery'], packageLabel:'Detail Coverage — Part of Wedding Package', waMsg:'Hi Harihar Productions! 📷 I saw your *Wedding Details* work and I want to include detail photography in my wedding coverage.' },
+  { type:'package', title:'Wedding Content Creation Package', category:'Details', image:IMAGE_ASSETS.wedding, alt:'Wedding couple captured during a cinematic celebration for social media content creation', price:'₹15,000', badge:'Trending / New', description:'Capture every emotion. Share every moment. Instantly.', highlights:['Dedicated Wedding Content Creator','Professional Smartphone + Gimbal coverage','Vertical 9:16 reels for Instagram Reels, YouTube Shorts & Facebook','30–40 professionally edited reels','Couple Reels','Bride & Groom Personal Reels','Family Reels','Friends & Squad Reels','BTS Moments','Trending Reel Concepts & Transitions','Candid Moments & Emotional Highlights','Quick delivery for social media sharing'], perfectFor:['Couples who love social media content','Families who want instant memories','Bridesmaids & Groomsmen fun moments','Behind-the-scenes wedding coverage','Instagram & YouTube creators'], note:'This is an add-on smartphone + gimbal content creation service for social media. It does not replace wedding photography or cinematography coverage.', cta:'Book Content Creation', waMsg:'Hi Harihar Productions, I want to know more about the Wedding Content Creation Package of ₹15,000.', featured:true },
+  { type:'package', title:'Event Photography Package', category:'Details', image:IMAGE_ASSETS.birthday, alt:'Birthday event celebration photographed by Harihar Productions', price:'₹7,500', description:'Professional event coverage by Harihar Productions — preserving your memories with quality and creativity.', subtitle:'Perfect for Engagements, Anniversaries, Birthdays, Baby Showers, Housewarming Ceremonies & Special Events.', highlights:['Traditional Photography','Traditional Videography','1–2 Cinematic Reels','Professionally Edited Photos','Digital Delivery of Photos & Videos'], cta:'Book Event Package', waMsg:'Hi Harihar Productions, I want to know more about the Event Photography Package of ₹7,500.' },
   { title:'Reception Portraits',     category:'Wedding',     image:IMAGE_ASSETS.hero,        alt:'Newly married Indian couple smiling together at their wedding reception', description:'Grand stage moments with rich light and premium color.',         highlights:['Stage Portraits','Family Candids','Cinematic Videography','Drone Coverage','LED Wall'], packageLabel:'Wedding Complete Package — ₹1,30,000', waMsg:'Hi Harihar Productions! 🎉 I saw your *Reception Portraits* portfolio and I want to book wedding photography & videography.' },
 ];
 
@@ -81,12 +93,15 @@ const QUOTE_SERVICES = [
   { id:'candid',        group:'Photography', label:'Candid Photography',              desc:'Natural & emotional moments',           price:15000 },
   { id:'traditional',   group:'Photography', label:'Traditional Photography',         desc:'Classic posed family & couple shots',   price:12000 },
   { id:'prewed',        group:'Photography', label:'Pre-Wedding Shoot',               desc:'Outdoor creative session',              price:30000 },
+  { id:'eventPackage',  group:'Packages',    label:'Event Photography Package',       desc:'Starter event coverage package',        price:7500  },
+  { id:'contentCreate', group:'Packages',    label:'Wedding Content Creation Package',desc:'Smartphone + gimbal social reels add-on',price:15000 },
   { id:'detail',        group:'Photography', label:'Detail / Décor Photography',      desc:'Rings, flowers, venue highlights',      price:3000  },
   { id:'cinematic',     group:'Videography', label:'Cinematic Wedding Film',          desc:'Cinematic edit, background score',      price:25000 },
   { id:'traditional_v', group:'Videography', label:'Traditional Full Video',          desc:'Complete ceremony recording',           price:12000 },
   { id:'arts3',         group:'Videography', label:'3 Hours Edited Video',            desc:'Creative edited highlight video',       price:12000 },
   { id:'teaser',        group:'Videography', label:'Teaser & Highlight Reel',         desc:'Short social-ready cuts',               price:5000  },
-  { id:'reels',         group:'Videography', label:'Instagram Reels (5-8)',           desc:'Trendy short-form social reels',        price:5000  },
+  { id:'reel_mobile',   group:'Videography', label:'Social Media Reel — Mobile',     desc:'One short-form reel shot on mobile',    price:1200, hasQuantity:true },
+  { id:'reel_camera',   group:'Videography', label:'Social Media Reel — Camera',     desc:'One cinematic reel shot on camera',     price:2500, hasQuantity:true },
   { id:'drone',         group:'Extras',      label:'Drone Coverage (2 Days)',         desc:'Aerial shots & sweeping views',         price:12000 },
   { id:'led',           group:'Extras',      label:'LED Wall Live Telecast',          desc:'Live display on LED screen',            price:7000  },
   { id:'album40',       group:'Extras',      label:'40-Sheet High Gloss Album',       desc:'Premium printed photo album',           price:10000 },
@@ -707,6 +722,37 @@ function WeddingPackageDetail({ setBooking }) {
   );
 }
 
+function PortfolioPackageCard({ item, reduceMotion, onPointerMove, onPreview }) {
+  return (
+    <motion.article
+      layout
+      initial={reduceMotion?false:{opacity:0,scale:0.97}}
+      animate={{opacity:1,scale:1}}
+      exit={{opacity:0,scale:0.97}}
+      whileHover={reduceMotion?undefined:{y:-6}}
+      transition={{duration:reduceMotion?0:0.28}}
+      onPointerMove={onPointerMove}
+      className={`portfolio-card group relative overflow-hidden rounded-xl border bg-stone-900 ${item.featured?'border-amber-300/50 shadow-2xl shadow-amber-950/20':'border-white/10'}`}
+    >
+      <ResponsiveImage asset={item.image} alt={item.alt} sizes="(min-width: 768px) 25vw, 100vw" className="portfolio-img h-full w-full object-cover"/>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent"/>
+      <div className="portfolio-glare absolute inset-0" aria-hidden="true"/>
+      <div className="absolute inset-x-0 bottom-0 z-10 p-5">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <p className="inline-flex rounded-full bg-amber-300 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-stone-950">{item.category}</p>
+          {item.badge&&<span className="inline-flex rounded-full border border-amber-300/40 bg-black/45 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-amber-100 backdrop-blur">{item.badge}</span>}
+        </div>
+        <div className="flex items-end justify-between gap-3">
+          <h3 className="font-serif text-xl font-semibold leading-tight text-white">{item.title}</h3>
+          <p className="shrink-0 font-serif text-2xl font-bold leading-none text-amber-300">{item.price}</p>
+        </div>
+        <p className="mt-1 line-clamp-2 text-sm leading-6 text-stone-200">{item.subtitle||item.description}</p>
+        <button type="button" onClick={()=>onPreview(item)} className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white backdrop-blur transition hover:border-amber-300"><ExternalLink size={14}/>Preview</button>
+      </div>
+    </motion.article>
+  );
+}
+
 // ─── Portfolio ─────────────────────────────────────────────────────────────────
 function Portfolio({ setBooking }) {
   const [active,setActive]=useState('All');
@@ -734,7 +780,15 @@ function Portfolio({ setBooking }) {
         <AdBanner adSlot={PORTFOLIO_AD_SLOT} style={{minWidth:300,height:90}}/>
         <motion.div layout className="grid auto-rows-[260px] gap-4 md:grid-cols-4 md:auto-rows-[300px]">
           <AnimatePresence mode="popLayout">
-            {filtered.map((item,index)=>(
+            {filtered.map((item,index)=>item.type==='package'?(
+              <PortfolioPackageCard
+                key={item.title}
+                item={item}
+                reduceMotion={reduceMotion}
+                onPointerMove={handleCardPointerMove}
+                onPreview={(pkg)=>{trackPortfolioView(pkg.title);setSelected(pkg);}}
+              />
+            ):(
               <motion.article
                 layout key={item.title}
                 initial={reduceMotion?false:{opacity:0,scale:0.97}}
@@ -743,7 +797,7 @@ function Portfolio({ setBooking }) {
                 whileHover={reduceMotion?undefined:{y:-6}}
                 transition={{duration:reduceMotion?0:0.28}}
                 onPointerMove={handleCardPointerMove}
-                className={`portfolio-card group relative overflow-hidden rounded-xl border border-white/10 bg-stone-900 ${index===0&&filtered.length>2?'md:col-span-2 md:row-span-2':''}`}
+                className={`portfolio-card group relative overflow-hidden rounded-xl border border-white/10 bg-stone-900 ${active==='All'&&index===0&&filtered.length>2?'md:col-span-2 md:row-span-2':''}`}
               >
                 <ResponsiveImage asset={item.image} alt={item.alt} sizes="(min-width: 768px) 50vw, 100vw" className="portfolio-img h-full w-full object-cover"/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"/>
@@ -766,7 +820,7 @@ function Portfolio({ setBooking }) {
         {selected&&(
           <motion.div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/90 p-0 backdrop-blur-sm sm:items-center sm:p-4" initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setSelected(null)}>
             {!reduceMotion&&<motion.div aria-hidden="true" className="portfolio-flash" initial={{opacity:0.72}} animate={{opacity:0}} transition={{duration:0.38,ease:'easeOut'}}/>}
-            <motion.div ref={portfolioDialogRef} role="dialog" aria-modal="true" aria-labelledby="portfolio-dialog-title" initial={reduceMotion?false:{scale:0.96,y:40}} animate={{scale:1,y:0}} exit={{scale:0.96,y:40}} transition={{duration:reduceMotion?0:0.28,ease:[0.22,1,0.36,1]}} className="relative w-full max-w-2xl overflow-hidden rounded-t-2xl border border-white/15 bg-[#11100d] sm:rounded-2xl" onClick={e=>e.stopPropagation()}>
+            <motion.div ref={portfolioDialogRef} role="dialog" aria-modal="true" aria-labelledby="portfolio-dialog-title" initial={reduceMotion?false:{scale:0.96,y:40}} animate={{scale:1,y:0}} exit={{scale:0.96,y:40}} transition={{duration:reduceMotion?0:0.28,ease:[0.22,1,0.36,1]}} className="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-white/15 bg-[#11100d] sm:rounded-2xl" onClick={e=>e.stopPropagation()}>
               <button type="button" data-autofocus onClick={()=>setSelected(null)} className="absolute right-4 top-4 z-20 grid size-10 place-items-center rounded-full bg-black/70 text-white backdrop-blur hover:bg-black/90" aria-label="Close portfolio preview"><X size={20}/></button>
               <div className="relative h-56 sm:h-72 overflow-hidden">
                 <ResponsiveImage asset={selected.image} alt={selected.alt} sizes="(min-width: 640px) 672px, 100vw" className="h-full w-full object-cover"/>
@@ -775,13 +829,27 @@ function Portfolio({ setBooking }) {
               </div>
               <div className="p-5 sm:p-6">
                 <h3 id="portfolio-dialog-title" className="font-serif text-2xl font-semibold text-white sm:text-3xl">{selected.title}</h3>
+                {selected.price&&(
+                  <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-amber-300/25 bg-amber-300/[0.07] px-4 py-3">
+                    <Star size={15} className="shrink-0 text-amber-300" fill="currentColor"/>
+                    <span className="font-serif text-2xl font-bold text-amber-300">{selected.price}</span>
+                    {selected.badge&&<span className="rounded-full bg-amber-300 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-stone-950">{selected.badge}</span>}
+                  </div>
+                )}
+                {selected.subtitle&&<p className="mt-3 text-sm font-semibold leading-6 text-amber-100">{selected.subtitle}</p>}
                 <p className="mt-2 text-stone-300 leading-7">{selected.description}</p>
                 {selected.highlights&&(<div className="mt-4"><p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">What's included</p><div className="flex flex-wrap gap-2">{selected.highlights.map(h=><span key={h} className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-stone-200"><CircleCheck size={11} className="text-amber-300"/>{h}</span>)}</div></div>)}
+                {selected.perfectFor&&(<div className="mt-4"><p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Perfect For</p><div className="flex flex-wrap gap-2">{selected.perfectFor.map(h=><span key={h} className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-stone-200">{h}</span>)}</div></div>)}
                 {selected.packageLabel&&(<div className="mt-4 flex items-center gap-3 rounded-lg border border-amber-300/25 bg-amber-300/[0.07] px-4 py-3"><Star size={15} className="shrink-0 text-amber-300" fill="currentColor"/><span className="text-sm font-semibold text-amber-100">{selected.packageLabel}</span></div>)}
-                <div className="mt-5 grid grid-cols-2 gap-3">
-                  <a href={waUrl(selected.waMsg||`Hi Harihar Productions! I saw your ${selected.title} portfolio and want to enquire.`)} target="_blank" rel="noreferrer" onClick={()=>trackWhatsAppClick('portfolio_modal')} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-3 text-sm font-semibold text-white transition hover:border-white/30"><MessageCircle size={15}/>Enquire</a>
-                  <button type="button" onClick={()=>{setSelected(null);trackBookingOpen('portfolio_modal');setBooking({open:true,context:selected.packageLabel||selected.title});}} className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 py-3 text-sm font-bold text-stone-950 transition hover:bg-amber-200"><Phone size={15}/>Book Now</button>
-                </div>
+                {selected.note&&<p className="mt-4 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-xs leading-6 text-amber-100">{selected.note}</p>}
+                {selected.type==='package'?(
+                  <a href={waUrl(selected.waMsg||`Hi Harihar Productions! I saw your ${selected.title} portfolio and want to enquire.`)} target="_blank" rel="noreferrer" onClick={()=>{trackPackageClick(selected.title);trackWhatsAppClick('portfolio_modal_package');}} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 py-3 text-sm font-bold text-stone-950 transition hover:bg-amber-200"><MessageCircle size={15}/>{selected.cta||'Enquire'}</a>
+                ):(
+                  <div className="mt-5 grid grid-cols-2 gap-3">
+                    <a href={waUrl(selected.waMsg||`Hi Harihar Productions! I saw your ${selected.title} portfolio and want to enquire.`)} target="_blank" rel="noreferrer" onClick={()=>trackWhatsAppClick('portfolio_modal')} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-3 text-sm font-semibold text-white transition hover:border-white/30"><MessageCircle size={15}/>Enquire</a>
+                    <button type="button" onClick={()=>{setSelected(null);trackBookingOpen('portfolio_modal');setBooking({open:true,context:selected.packageLabel||selected.title});}} className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 py-3 text-sm font-bold text-stone-950 transition hover:bg-amber-200"><Phone size={15}/>Book Now</button>
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>
@@ -796,27 +864,38 @@ function Packages({ setBooking, setQuote }) {
   return (
     <section id="packages" className="bg-[#080706] px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading kicker="Packages" title="Flexible coverage for every event" text="Our wedding complete package is priced clearly at ₹1,30,000. For other events, share your date and we'll tailor a quote."/>
+        <SectionHeading kicker="Packages" title="Flexible coverage for every event" text="Wedding photography, Event photography Neemuch, Birthday photography Neemuch, Engagement photography Neemuch and Harihar Productions wedding content creator services with clear package options."/>
         <div className="grid gap-5 lg:grid-cols-3">
-          {PACKAGES.map((pack,index)=>(
+          {PACKAGES.map((pack,index)=>{
+            const isPopular=pack.featured===true;
+            const isAddon=pack.featured==='addon';
+            const tone=isPopular?'border-amber-300 bg-amber-300 text-stone-950 shadow-2xl shadow-amber-900/20':isAddon?'border-amber-300/50 bg-amber-300/[0.07] text-white shadow-2xl shadow-amber-950/20':'border-white/10 bg-white/[0.04] text-white';
+            return (
             <FadeIn key={pack.name} delay={index*0.06}>
-              <motion.article whileHover={{y:pack.featured?0:-5}} transition={{duration:0.2}} className={`relative h-full overflow-hidden rounded-xl border p-6 ${pack.featured?'border-amber-300 bg-amber-300 text-stone-950 shadow-2xl shadow-amber-900/20':'border-white/10 bg-white/[0.04] text-white'}`}>
-                {pack.featured&&<div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/20 blur-2xl"/>}
+              <motion.article whileHover={{y:isPopular?0:-5}} transition={{duration:0.2}} className={`relative h-full overflow-hidden rounded-xl border p-6 ${tone}`}>
+                {(isPopular||isAddon)&&<div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/20 blur-2xl"/>}
                 <div className="mb-4 flex items-start justify-between gap-3">
-                  <div><h3 className="font-serif text-2xl font-semibold">{pack.name}</h3><p className={`mt-1.5 text-sm leading-6 ${pack.featured?'text-stone-700':'text-stone-300'}`}>{pack.bestFor}</p></div>
-                  {pack.featured&&<span className="rounded-full bg-stone-950 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-amber-200 shrink-0">Popular</span>}
+                  <div><h3 className="font-serif text-2xl font-semibold">{pack.name}</h3><p className={`mt-1.5 text-sm leading-6 ${isPopular?'text-stone-700':'text-stone-300'}`}>{pack.bestFor}</p></div>
+                  {(isPopular||pack.badge)&&<span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] shrink-0 ${isPopular?'bg-stone-950 text-amber-200':'bg-amber-300 text-stone-950'}`}>{pack.badge||'Popular'}</span>}
                 </div>
-                <div><p className="font-serif text-5xl font-bold leading-none">{pack.price}</p>{pack.priceNote&&<p className={`mt-1 text-sm italic font-medium ${pack.featured?'text-stone-700':'text-stone-400'}`}>{pack.priceNote}</p>}</div>
+                <div><p className="font-serif text-5xl font-bold leading-none">{pack.price}</p>{pack.priceNote&&<p className={`mt-1 text-sm italic font-medium ${isPopular?'text-stone-700':'text-stone-400'}`}>{pack.priceNote}</p>}</div>
                 <ul className={`mt-5 grid gap-2 ${pack.features.length>6?'max-h-52 overflow-y-auto pr-2':''}`}>
                   {pack.features.map(f=><li key={f} className="flex gap-2.5 text-sm leading-6"><CircleCheck className="mt-0.5 shrink-0" size={16}/><span>{f}</span></li>)}
                 </ul>
-                <button type="button" onClick={()=>{trackPackageClick(pack.name);pack.featured?(trackBookingOpen('packages'),setBooking({open:true,context:'Wedding Complete Package (₹1,30,000)'})):(trackQuoteRequest(),setQuote({open:true}));}}
-                  className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition ${pack.featured?'bg-stone-950 text-white hover:bg-stone-800':'bg-white/10 text-white hover:bg-white/20 border border-white/15'}`}>
-                  <MessageCircle size={16}/>{pack.featured?'Book This Package':'Ask for Quote'}
-                </button>
+                {pack.waMsg?(
+                  <a href={waUrl(pack.waMsg)} target="_blank" rel="noreferrer" onClick={()=>{trackPackageClick(pack.name);trackWhatsAppClick(`package_${pack.name}`);}}
+                    className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition ${isAddon?'bg-amber-300 text-stone-950 hover:bg-amber-200':'bg-white/10 text-white hover:bg-white/20 border border-white/15'}`}>
+                    <MessageCircle size={16}/>{pack.cta||'Enquire on WhatsApp'}
+                  </a>
+                ):(
+                  <button type="button" onClick={()=>{trackPackageClick(pack.name);isPopular?(trackBookingOpen('packages'),setBooking({open:true,context:'Wedding Complete Package (₹1,30,000)'})):(trackQuoteRequest(),setQuote({open:true}));}}
+                    className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition ${isPopular?'bg-stone-950 text-white hover:bg-stone-800':'bg-white/10 text-white hover:bg-white/20 border border-white/15'}`}>
+                    <MessageCircle size={16}/>{isPopular?'Book This Package':'Ask for Quote'}
+                  </button>
+                )}
               </motion.article>
             </FadeIn>
-          ))}
+          );})}
         </div>
         <div className="mt-12"><AdBanner adSlot={PACKAGES_AD_SLOT} style={{minWidth:300,height:90}}/></div>
       </div>
@@ -949,7 +1028,7 @@ function Contact() {
               <form onSubmit={handleSubmit} className="grid gap-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="grid gap-1.5 text-sm font-semibold text-stone-200">Your Name<input name="name" autoComplete="name" required placeholder="e.g. Rahul Sharma" className="rounded-lg border border-white/10 bg-black/30 px-4 py-3 text-white placeholder:text-stone-500 outline-none transition focus:border-amber-300"/></label>
-                  <label className="grid gap-1.5 text-sm font-semibold text-stone-200">Event Type<select name="event" className="rounded-lg border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-amber-300"><option>Wedding</option><option>Pre-Wedding</option><option>Birthday</option><option>Anniversary</option><option>Other Event</option></select></label>
+                  <label className="grid gap-1.5 text-sm font-semibold text-stone-200">Event Type<select name="event" className="rounded-lg border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-amber-300"><option>Wedding</option><option>Wedding Content Creation Package</option><option>Event Photography Package</option><option>Pre-Wedding</option><option>Birthday</option><option>Engagement</option><option>Anniversary</option><option>Baby Shower</option><option>Housewarming Ceremony</option><option>Other Event</option></select></label>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="grid gap-1.5 text-sm font-semibold text-stone-200">Event Date<input name="date" type="date" className="rounded-lg border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-amber-300"/></label>
@@ -1022,18 +1101,20 @@ function MobileBar({ setBooking }) {
 const fmt=(n)=>'₹'+n.toLocaleString('en-IN');
 
 function QuoteModal({ quote, setQuote }) {
-  const [selected,setSelected]=useState(new Set());
+  const [selected,setSelected]=useState({});
   const [step,setStep]=useState('pick');
   const reduceMotion=useReducedMotion();
   const nameRef=useRef(null),phoneRef=useRef(null),placeRef=useRef(null),eventRef=useRef(null),dateRef=useRef(null);
   const nameErrRef=useRef(null),phoneErrRef=useRef(null),placeErrRef=useRef(null);
   const close=()=>setQuote({open:false});
   const dialogRef=useAccessibleDialog(quote.open,close);
-  useEffect(()=>{ if(quote.open){setSelected(new Set());setStep('pick');} },[quote.open]);
+  useEffect(()=>{ if(quote.open){setSelected({});setStep('pick');} },[quote.open]);
   useEffect(()=>{ if(quote.open&&step==='contact')nameRef.current?.focus(); },[quote.open,step]);
-  const toggle=(id)=>setSelected(prev=>{const n=new Set(prev);n.has(id)?n.delete(id):n.add(id);return n;});
-  const selectedServices=QUOTE_SERVICES.filter(s=>selected.has(s.id));
-  const total=selectedServices.reduce((s,v)=>s+v.price,0);
+  const toggle=(service)=>setSelected(prev=>{const next={...prev};if(next[service.id]){delete next[service.id];}else{next[service.id]={qty:service.hasQuantity?1:1};}return next;});
+  const changeQty=(id,delta)=>setSelected(prev=>{if(!prev[id])return prev;const qty=Math.max(1,(prev[id].qty||1)+delta);return {...prev,[id]:{...prev[id],qty}};});
+  const selectedCount=Object.keys(selected).length;
+  const selectedServices=QUOTE_SERVICES.filter(s=>selected[s.id]).map(s=>{const qty=s.hasQuantity?(selected[s.id].qty||1):1;return {...s,qty,lineTotal:s.price*qty};});
+  const total=selectedServices.reduce((sum,item)=>sum+item.lineTotal,0);
   const groups=[...new Set(QUOTE_SERVICES.map(s=>s.group))];
   const clearErr=(iR,eR)=>{if(eR.current){eR.current.textContent='';eR.current.style.display='none';}if(iR.current){iR.current.style.borderColor='';iR.current.setAttribute('aria-invalid','false');}};
   const showErr=(iR,eR,m)=>{if(eR.current){eR.current.textContent=m;eR.current.style.display='block';}if(iR.current){iR.current.style.borderColor='#f87171';iR.current.setAttribute('aria-invalid','true');iR.current.focus();}};
@@ -1044,11 +1125,11 @@ function QuoteModal({ quote, setQuote }) {
     if(!/^[6-9]\d{9}$/.test(phone)){showErr(phoneRef,phoneErrRef,'Enter valid 10-digit number');e=true;}else clearErr(phoneRef,phoneErrRef);
     if(!place){showErr(placeRef,placeErrRef,'Please enter your city or venue');e=true;}else clearErr(placeRef,placeErrRef);
     if(e)return;
-    const lines=selectedServices.map(s=>`  • ${s.label} — ${fmt(s.price)}`).join('\n');
+    const lines=selectedServices.map(s=>s.hasQuantity?`  • ${s.label} × ${s.qty} @ ${fmt(s.price)} = ${fmt(s.lineTotal)}`:`  • ${s.label} — ${fmt(s.price)}`).join('\n');
     const msg=[`Hi Harihar Productions! 🙏 I've built a custom quote and want to confirm availability.`,``,`*My Custom Package:*`,lines,``,`*Estimated Total: ${fmt(total)}*`,``,`*My Details:*`,`👤 Name: ${name}`,`📱 Mobile: +91 ${phone}`,`📍 Location: ${place}`,`🎉 Event: ${event}`,date?`📅 Date: ${date}`:'',``,`Please confirm pricing and availability. Thank you!`].filter(Boolean).join('\n');
     window.open(waUrl(msg),'_blank','noopener,noreferrer');
     trackBookingSubmit(event);
-    void saveEnquiryLead({name,phone,location:place,eventType:event,date,type:'custom_quote',services:selectedServices.map(s=>s.label),totalEstimate:total});
+    void saveEnquiryLead({name,phone,location:place,eventType:event,date,type:'custom_quote',services:selectedServices.map(s=>s.hasQuantity?`${s.label} × ${s.qty} (${fmt(s.lineTotal)})`:s.label),totalEstimate:total});
     close();
   };
   const INP="w-full rounded-lg border border-white/20 bg-black/40 px-4 py-3 text-base text-white placeholder:text-stone-500 outline-none focus:border-amber-300 transition-colors";
@@ -1071,37 +1152,49 @@ function QuoteModal({ quote, setQuote }) {
                     <div key={group} className="mb-5">
                       <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">{group}</p>
                       <div className="grid gap-2">
-                        {QUOTE_SERVICES.filter(s=>s.group===group).map(service=>{const isOn=selected.has(service.id);return(
-                          <button key={service.id} type="button" aria-pressed={isOn} onClick={()=>toggle(service.id)} className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all ${isOn?'border-amber-300 bg-amber-300/[0.08]':'border-white/10 bg-white/[0.03] hover:border-white/25'}`}>
-                            <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 transition-colors ${isOn?'border-amber-300 bg-amber-300':'border-white/30'}`}>{isOn&&<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#1a1400" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}</span>
-                            <span className="flex-1 min-w-0"><span className={`block text-sm font-semibold ${isOn?'text-amber-100':'text-white'}`}>{service.label}</span><span className="block truncate text-xs text-stone-400">{service.desc}</span></span>
-                            <span className={`shrink-0 text-sm font-bold tabular-nums ${isOn?'text-amber-300':'text-stone-300'}`}>{fmt(service.price)}</span>
-                          </button>
+                        {QUOTE_SERVICES.filter(s=>s.group===group).map(service=>{const isOn=Boolean(selected[service.id]);const qty=selected[service.id]?.qty||1;const lineTotal=service.price*(service.hasQuantity?qty:1);return(
+                          <div key={service.id} className={`rounded-xl border px-4 py-3 transition-all ${isOn?'border-amber-300 bg-amber-300/[0.08]':'border-white/10 bg-white/[0.03] hover:border-white/25'}`}>
+                            <button type="button" aria-pressed={isOn} onClick={()=>toggle(service)} className="flex w-full items-center gap-3 text-left">
+                              <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 transition-colors ${isOn?'border-amber-300 bg-amber-300':'border-white/30'}`}>{isOn&&<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#1a1400" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}</span>
+                              <span className="flex-1 min-w-0"><span className={`block text-sm font-semibold ${isOn?'text-amber-100':'text-white'}`}>{service.label}</span><span className="block truncate text-xs text-stone-400">{service.desc}</span></span>
+                              <span className={`shrink-0 text-sm font-bold tabular-nums ${isOn?'text-amber-300':'text-stone-300'}`}>{service.hasQuantity&&isOn?fmt(lineTotal):fmt(service.price)}</span>
+                            </button>
+                            {service.hasQuantity&&isOn&&(
+                              <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                                <span className="text-xs text-stone-400">{fmt(service.price)} per reel</span>
+                                <div className="flex items-center gap-2">
+                                  <button type="button" onClick={()=>changeQty(service.id,-1)} disabled={qty<=1} className="grid size-8 place-items-center rounded-full border border-white/15 text-white disabled:opacity-40" aria-label={`Decrease ${service.label} quantity`}>−</button>
+                                  <span className="min-w-8 text-center text-sm font-bold text-white">{qty}</span>
+                                  <button type="button" onClick={()=>changeQty(service.id,1)} className="grid size-8 place-items-center rounded-full border border-amber-300/40 bg-amber-300/10 text-amber-200" aria-label={`Increase ${service.label} quantity`}>+</button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         );})}
                       </div>
                     </div>
                   ))}
                 </div>
                 <div className="shrink-0 border-t border-white/10 bg-[#15130f] px-5 py-4">
-                  {selected.size===0?<p className="mb-3 text-center text-sm text-stone-400">Select services above to build your quote</p>:(
+                  {selectedCount===0?<p className="mb-3 text-center text-sm text-stone-400">Select services above to build your quote</p>:(
                     <div className="mb-3">
-                      <div className="flex flex-wrap gap-1.5 mb-2.5">{selectedServices.map(s=><span key={s.id} className="flex items-center gap-1 rounded-full bg-amber-300/15 px-2.5 py-1 text-xs font-medium text-amber-200">{s.label}<button type="button" onClick={()=>toggle(s.id)} aria-label={`Remove ${s.label}`} className="ml-0.5 opacity-60 hover:opacity-100"><X size={10}/></button></span>)}</div>
-                      <div className="flex items-center justify-between rounded-lg border border-amber-300/30 bg-amber-300/[0.06] px-4 py-2.5"><span className="text-sm font-semibold text-stone-200">{selected.size} service{selected.size!==1?'s':''} selected</span><span className="font-serif text-2xl font-bold text-amber-300">{fmt(total)}</span></div>
+                      <div className="flex flex-wrap gap-1.5 mb-2.5">{selectedServices.map(s=><span key={s.id} className="flex items-center gap-1 rounded-full bg-amber-300/15 px-2.5 py-1 text-xs font-medium text-amber-200">{s.hasQuantity?`${s.label} × ${s.qty}`:s.label}<button type="button" onClick={()=>toggle(s)} aria-label={`Remove ${s.label}`} className="ml-0.5 opacity-60 hover:opacity-100"><X size={10}/></button></span>)}</div>
+                      <div className="flex items-center justify-between rounded-lg border border-amber-300/30 bg-amber-300/[0.06] px-4 py-2.5"><span className="text-sm font-semibold text-stone-200">{selectedCount} service{selectedCount!==1?'s':''} selected</span><span className="font-serif text-2xl font-bold text-amber-300">{fmt(total)}</span></div>
                     </div>
                   )}
-                  <button type="button" disabled={selected.size===0} onClick={()=>setStep('contact')} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 py-3.5 text-base font-bold text-stone-950 transition hover:bg-amber-200 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed">Continue — {selected.size===0?'Select services first':fmt(total)}{selected.size>0&&<ChevronDown size={16} className="-rotate-90"/>}</button>
+                  <button type="button" disabled={selectedCount===0} onClick={()=>setStep('contact')} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 py-3.5 text-base font-bold text-stone-950 transition hover:bg-amber-200 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed">Continue — {selectedCount===0?'Select services first':fmt(total)}{selectedCount>0&&<ChevronDown size={16} className="-rotate-90"/>}</button>
                 </div>
               </div>
             )}
             {step==='contact'&&(
               <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-5">
-                <div className="mb-4 flex items-center justify-between rounded-xl border border-amber-300/25 bg-amber-300/[0.06] px-4 py-3"><div><p className="text-xs text-stone-400">{selected.size} services selected</p><p className="text-sm font-semibold text-white">{selectedServices.map(s=>s.label).join(', ')}</p></div><span className="font-serif text-2xl font-bold text-amber-300 shrink-0 ml-3">{fmt(total)}</span></div>
+                <div className="mb-4 flex items-center justify-between rounded-xl border border-amber-300/25 bg-amber-300/[0.06] px-4 py-3"><div><p className="text-xs text-stone-400">{selectedCount} services selected</p><p className="text-sm font-semibold text-white">{selectedServices.map(s=>s.hasQuantity?`${s.label} × ${s.qty}`:s.label).join(', ')}</p></div><span className="font-serif text-2xl font-bold text-amber-300 shrink-0 ml-3">{fmt(total)}</span></div>
                 <div className="grid gap-4">
                   <div className="grid gap-1.5"><label htmlFor="quote-name" className="text-sm font-semibold text-stone-200">Your Name *</label><input id="quote-name" ref={nameRef} type="text" autoComplete="name" required aria-describedby="quote-name-error" placeholder="e.g. Rahul Sharma" onInput={()=>clearErr(nameRef,nameErrRef)} className={INP}/><span id="quote-name-error" ref={nameErrRef} role="alert" className="text-xs font-medium text-red-400" style={{display:'none'}}/></div>
                   <div className="grid gap-1.5"><label htmlFor="quote-phone" className="text-sm font-semibold text-stone-200">WhatsApp Number *</label><div className="flex"><span className="inline-flex items-center rounded-l-lg border border-r-0 border-white/20 bg-white/[0.06] px-3 text-sm font-semibold text-stone-300 select-none">+91</span><input id="quote-phone" ref={phoneRef} type="tel" autoComplete="tel" inputMode="numeric" maxLength={10} required aria-describedby="quote-phone-error" placeholder="9876543210" onInput={e=>{const v=e.target.value.replace(/\D/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;clearErr(phoneRef,phoneErrRef);}} className={`flex-1 rounded-l-none ${INP}`}/></div><span id="quote-phone-error" ref={phoneErrRef} role="alert" className="text-xs font-medium text-red-400" style={{display:'none'}}/></div>
                   <div className="grid gap-1.5"><label htmlFor="quote-place" className="text-sm font-semibold text-stone-200">City / Venue *</label><input id="quote-place" ref={placeRef} type="text" autoComplete="address-level2" required aria-describedby="quote-place-error" placeholder="e.g. Neemuch, Ratlam..." onInput={()=>clearErr(placeRef,placeErrRef)} className={INP}/><span id="quote-place-error" ref={placeErrRef} role="alert" className="text-xs font-medium text-red-400" style={{display:'none'}}/></div>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="grid gap-1.5"><label htmlFor="quote-event" className="text-sm font-semibold text-stone-200">Event Type</label><select id="quote-event" ref={eventRef} className={`${INP} cursor-pointer`}><option>Wedding</option><option>Pre-Wedding</option><option>Birthday</option><option>Anniversary</option><option>Reception</option><option>Other</option></select></div>
+                    <div className="grid gap-1.5"><label htmlFor="quote-event" className="text-sm font-semibold text-stone-200">Event Type</label><select id="quote-event" ref={eventRef} className={`${INP} cursor-pointer`}><option>Wedding</option><option>Wedding Content Creation Package</option><option>Event Photography Package</option><option>Pre-Wedding</option><option>Birthday</option><option>Engagement</option><option>Anniversary</option><option>Baby Shower</option><option>Housewarming Ceremony</option><option>Reception</option><option>Other</option></select></div>
                     <div className="grid gap-1.5"><label htmlFor="quote-date" className="text-sm font-semibold text-stone-200">Event Date</label><input id="quote-date" ref={dateRef} type="date" className={INP}/></div>
                   </div>
                 </div>
@@ -1184,7 +1277,7 @@ function BookingModal({ booking, setBooking }) {
                 <div className="grid gap-1.5"><label htmlFor="booking-phone" className="text-sm font-semibold text-stone-200">WhatsApp Mobile Number *</label><div className="flex"><span className="inline-flex items-center rounded-l-lg border border-r-0 border-white/20 bg-white/[0.06] px-3.5 text-sm font-semibold text-stone-300 select-none">+91</span><input id="booking-phone" ref={phoneRef} type="tel" autoComplete="tel" inputMode="numeric" maxLength={10} required aria-describedby="booking-phone-error" placeholder="9876543210" onInput={e=>{const d=e.target.value.replace(/\D/g,'').slice(0,10);if(e.target.value!==d){const p=e.target.selectionStart-(e.target.value.length-d.length);e.target.value=d;e.target.setSelectionRange(p,p);}clearErr(phoneRef,phoneErrRef);upd();}} className={`flex-1 rounded-l-none ${INPUT_CLS}`}/></div><span id="booking-phone-error" ref={phoneErrRef} role="alert" className="text-xs font-medium text-red-400" style={{display:'none'}}/></div>
                 <div className="grid gap-1.5"><label htmlFor="booking-place" className="text-sm font-semibold text-stone-200">City / Venue *</label><input id="booking-place" ref={placeRef} type="text" autoComplete="address-level2" required aria-describedby="booking-place-error" placeholder="e.g. Neemuch, Ratlam, Mandsaur..." onInput={()=>{clearErr(placeRef,placeErrRef);upd();}} className={INPUT_CLS}/><span id="booking-place-error" ref={placeErrRef} role="alert" className="text-xs font-medium text-red-400" style={{display:'none'}}/></div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="grid gap-1.5"><label htmlFor="booking-event" className="text-sm font-semibold text-stone-200">Event Type</label><select id="booking-event" ref={eventRef} onChange={upd} className={`${INPUT_CLS} cursor-pointer`}><option>Wedding</option><option>Pre-Wedding</option><option>Birthday</option><option>Anniversary</option><option>Reception</option><option>Other Event</option></select></div>
+                  <div className="grid gap-1.5"><label htmlFor="booking-event" className="text-sm font-semibold text-stone-200">Event Type</label><select id="booking-event" ref={eventRef} onChange={upd} className={`${INPUT_CLS} cursor-pointer`}><option>Wedding</option><option>Wedding Content Creation Package</option><option>Event Photography Package</option><option>Pre-Wedding</option><option>Birthday</option><option>Engagement</option><option>Anniversary</option><option>Baby Shower</option><option>Housewarming Ceremony</option><option>Reception</option><option>Other Event</option></select></div>
                   <div className="grid gap-1.5"><label htmlFor="booking-date" className="text-sm font-semibold text-stone-200">Event Date</label><input id="booking-date" ref={dateRef} type="date" onChange={upd} className={INPUT_CLS}/></div>
                 </div>
                 <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/[0.07] p-3.5">
